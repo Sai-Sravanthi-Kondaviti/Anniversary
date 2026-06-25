@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Anniversary ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #b30000, #ff4d4d);
+      overflow-x: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5rem;
+    }
+
+    .message {
+      font-size: 1.3rem;
+      margin: 10px;
+    }
+
+    .quote {
+      font-style: italic;
+      margin-bottom: 20px;
+      padding: 0 15px;
+    }
+
+    .hint {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      width: 90%;
+      max-width: 700px;
+      max-height: fit-content;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slides img {
+      min-width: 100%;
+      height: 400px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border-radius: 15px;
+    }
+
+    /* Buttons */
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 50%;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: white;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      .message { font-size: 1.1rem; }
+      .slides img { height: 300px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>❤️ Happy Anniversary ❤️</h1>
+
+  <div class="message">
+    We Love You Mom & Dad 💖
+  </div>
+
+  <div class="quote">
+    "A successful marriage requires falling in love many times, always with the same person."
+  </div>
+
+  <div class="hint">
+    💖 Tap anywhere to hear the music
+  </div>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgMusic" loop muted playsinline>
+    <source src="song2.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- Carousel -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <img src="img.jpg">
+      <img src="img1.jpeg">
+      <img src="img2.2.jpeg">
+      <img src="img3.jpeg">
+      <img src="img5.jpeg">
+      <img src="img6.jpeg">
+    </div>
+
+    <button class="btn prev" onclick="prevSlide()">❮</button>
+    <button class="btn next" onclick="nextSlide()">❯</button>
+  </div>
+
+  <p>-with love your daughters...</p>
+
+  <script>
+    let index = 0;
+    const slides = document.getElementById("slides");
+    const totalSlides = slides.children.length;
+
+    function showSlide() {
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    function nextSlide() {
+      index = (index + 1) % totalSlides;
+      showSlide();
+    }
+
+    function prevSlide() {
+      index = (index - 1 + totalSlides) % totalSlides;
+      showSlide();
+    }
+
+    setInterval(nextSlide, 6000);
+
+    // 🎵 Music autoplay (muted) + unmute on interaction
+    const music = document.getElementById("bgMusic");
+
+    window.addEventListener("load", () => {
+      music.play().catch(() => {});
+    });
+
+    function enableSound() {
+      music.muted = false;
+      music.play();
+
+      document.removeEventListener("click", enableSound);
+      document.removeEventListener("touchstart", enableSound);
+      document.removeEventListener("scroll", enableSound);
+    }
+
+    document.addEventListener("click", enableSound);
+    document.addEventListener("touchstart", enableSound);
+    document.addEventListener("scroll", enableSound);
+
+    // ❤️ Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
